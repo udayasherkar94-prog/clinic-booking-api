@@ -53,3 +53,11 @@ class SlotRead(BaseModel):
     id: int
     start_time: datetime
     end_time: datetime
+
+
+    @field_validator("start_time", "end_time")
+    @classmethod
+    def mark_as_utc(cls, value: datetime) -> datetime:
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
